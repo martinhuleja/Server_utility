@@ -5,7 +5,7 @@ It automatically handles the creation of destination directories on the remote s
 
 While it features convenient shortcuts for FIT BUT servers (`eva`, `merlin` and `fitkit-build`), it is fully compatible with any standard SSH server.
 
-## Prerequisites
+## Dependencies
 
 To run this script, your system must have standard OpenSSH tools installed:
 - `ssh` (for remote directory creation and command execution)

@@ -21,14 +21,14 @@ SRC_DIRS=()
 
 # ----- HELP MESSAGE -----
 show_help() {
-  printf -- "----- UPLOAD TO SERVER UTILITY -----\n"
+  printf -- "----- SERVER UTILITY -----\n"
   printf "> User Guide\n\n"
   printf "Options:\n"
   printf "  -h, --help                         Show this help message.\n"
   printf "  --put, --up, --upload              Switch to upload mode (default).\n"
   printf "  --get, --dl, --download            Switch to download mode.\n"
-  printf "  <file>... or -f, --file <file>...  Target specific file(s) fot the transfer.\n"
-  printf "  -r, --dir, --directory [dir]...    Target the entire current directory/directories.\n"
+  printf "  <file>... or -f, --file <file>...  Target specific file(s) for the transfer.\n"
+  printf "  -r, --dir, --directory [dir]...    Target the entire current directories.\n"
   printf "                                       (default: Current directory).\n"
   printf "  -s, --server <server>              Specify target server (default: %s).\n" "$DEFAULT_SERVER"
   printf "                                       Use '-s eva', '-s merlin' or '-s fitkit' for FIT BUT servers.\n"
@@ -38,7 +38,7 @@ show_help() {
   printf "Examples:\n"
   printf "  %s -f main.c Makefile\n" "$0"
   printf "  %s -r -s merlin --dst ~/Documents/dir\n" "$0"
-  printf "  %s --download -s custom.server.com -f index.html styles.html .\n\n" "$0"
+  printf "  %s --download -s custom.server.com -f index.html styles.css \n\n" "$0"
 }
 
 # ----- PARSE ARGUMENTS -----
