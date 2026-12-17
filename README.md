@@ -3,7 +3,7 @@
 A Bash script designed to upload and download files and directories to and from a remote server.
 It automatically handles the creation of destination directories on the remote server via `ssh` and securely transfers the selected data using `scp`.
 
-While it features convenient shortcuts for FIT BUT servers (`eva` and `merlin`), it is fully compatible with any standard SSH server.
+While it features convenient shortcuts for FIT BUT servers (`eva`, `merlin` and `fitkit-build`), it is fully compatible with any standard SSH server.
 
 ## Prerequisites
 
@@ -71,15 +71,15 @@ server_util <OPTION>...
 
 ### Options
 
-| Flag                                | Description                                                                                                         |
-| -----                               | -----                                                                                                               |
-| `-h`, `--help`                      | Show the help message.                                                                                              |
-| `--put`, `--up`, `--upload`         | Switch to upload mode (default).                                                                                    |
-| `--get`, `--dl`, `--download`       | Switch to download mode.                                                                                            |
-| `-f`, `--file <file>...`            | Target specific file(s) fot the transfer.                                                                           |
-| `-r`, `--dir`, `--directory` [dir]...  | Target the entire current directory/directories. (default: Current directory).                                   |
-| `-s`, `--server <server>`           | Specify the target server (default: `eva.fit.vutbr.cz`). Use `-s eva` (default) or `-s merlin` for FIT BUT servers. |
-| `--dst`, `--destination <path>`     | Specify the destination folder (default upload: `~/Documents/YYYYMMDD_HHMM`, default download: Current folder).     |
+| Flag                                  | Description                                                                                                            |
+| -----                                 | -----                                                                                                                  |
+| `-h`, `--help`                        | Show the help message.                                                                                                 |
+| `--put`, `--up`, `--upload`           | Switch to upload mode (default).                                                                                       |
+| `--get`, `--dl`, `--download`         | Switch to download mode.                                                                                               |
+| `-f`, `--file <file>...`              | Target specific file(s) fot the transfer.                                                                              |
+| `-r`, `--dir`, `--directory` [dir]... | Target the entire current directory/directories. (default: Current directory).                                         |
+| `-s`, `--server <server>`             | Specify the target server (default: `eva.fit.vutbr.cz`). Use `-s eva`, `-s merlin` or `-s fitkit` for FIT BUT servers. |
+| `--dst`, `--destination <path>`       | Specify the destination folder (default upload: `~/Documents/YYYYMMDD_HHMM`, default download: Current folder).        |
 
 ### Examples
 

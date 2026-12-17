@@ -31,7 +31,7 @@ show_help() {
   printf "  -r, --dir, --directory [dir]...  Target the entire current directory/directories.\n"
   printf "                                     (default: Current directory).\n"
   printf "  -s, --server <server>            Specify target server (default: %s).\n" "$DEFAULT_SERVER"
-  printf "                                     Use '-s eva' or '-s merlin' for FIT BUT servers.\n"
+  printf "                                     Use '-s eva', '-s merlin' or '-s fitkit' for FIT BUT servers.\n"
   printf "  --dst, --destination <path>      Specify the destination folder.\n"
   printf "                                     (default upload: '~/Documents/YYYYMMDD_hhmm)'.\n"
   printf "                                     (default download: Current folder).\n\n"
@@ -72,6 +72,8 @@ parse_arguments() {
         SERVER="eva.fit.vutbr.cz"
       elif [[ "$2" == "merlin" ]]; then
         SERVER="merlin.fit.vutbr.cz"
+      elif [[ "$2" == "fitkit" ]]; then
+        SERVER="fitkit-build.fit.vutbr.cz"
       elif [[ -n "$2" && "$2" != -* ]]; then
         SERVER="$2"
       fi
@@ -125,7 +127,7 @@ validate_upload() {
 }
 
 normalize_dst_path() {
-  if [[ "$SERVER" == *"fit.vutbr.cz" ]]; then
+  if [[ "$SERVER" == *"fit.vutbr.cz" || "$SERVER" == *."fit.vut.cz" ]]; then
     if [[ "$DST_PATH" == "$HOME"* ]]; then
       DST_PATH="~${DST_PATH#$HOME}"
     fi
