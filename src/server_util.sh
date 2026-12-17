@@ -1,22 +1,23 @@
 #!/bin/bash
 
-# --- GLOBAL VALUES ---
+# --- CONFIG OPTIONS ---
 DEFAULT_SERVER="eva.fit.vutbr.cz"
-SERVER="$DEFAULT_SERVER"
-
 LOGIN="username"
-
 DEFAULT_MODE="upload"
+
+TIMESTAMP="$(date +%Y%m%d_%H%M)"
+UPLOAD_DST_PATH="~/Documents/$TIMESTAMP"
+DOWNLOAD_DST_PATH="."
+
+# --- GLOBAL VALUES ---
+SERVER="$DEFAULT_SERVER"
 MODE="$DEFAULT_MODE"
+DST_PATH=$UPLOAD_DST_PATH
+UPLOAD_DIR=false
 
 SRC_PATHS=()
 SRC_FILES=()
 SRC_DIRS=()
-
-TIMESTAMP="$(date +%Y%m%d_%H%M)"
-DST_PATH="~/Documents/$TIMESTAMP"
-
-UPLOAD_DIR=false
 
 # ----- HELP MESSAGE -----
 show_help() {
@@ -55,12 +56,12 @@ parse_arguments() {
       ;;
     --put | --up | --upload)
       MODE="upload"
-      DST_PATH="~/Documents/$TIMESTAMP"
+      DST_PATH="$UPLOAD_DST_PATH"
       shift
       ;;
     --get | --dl | --download)
       MODE="download"
-      DST_PATH="."
+      DST_PATH="$DOWNLOAD_DST_PATH"
       shift
       ;;
     -s | --server)
