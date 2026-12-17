@@ -76,7 +76,7 @@ server_util <OPTION>...
 | `-h`, `--help`                        | Show the help message.                                                                                                 |
 | `--put`, `--up`, `--upload`           | Switch to upload mode (default).                                                                                       |
 | `--get`, `--dl`, `--download`         | Switch to download mode.                                                                                               |
-| `-f`, `--file <file>...`              | Target specific file(s) fot the transfer.                                                                              |
+| `<file>...` or `-f`, `--file <file>...` | Target specific file(s) fot the transfer.                                                                              |
 | `-r`, `--dir`, `--directory` [dir]... | Target the entire current directory/directories. (default: Current directory).                                         |
 | `-s`, `--server <server>`             | Specify the target server (default: `eva.fit.vutbr.cz`). Use `-s eva`, `-s merlin` or `-s fitkit` for FIT BUT servers. |
 | `--dst`, `--destination <path>`       | Specify the destination folder (default upload: `~/Documents/YYYYMMDD_HHMM`, default download: Current folder).        |
@@ -87,6 +87,10 @@ Upload specific files to default directory on default server.
 
 ```bash
 server_util -f main.c Makefile
+```
+
+```bash
+serverutil main.c Makefile
 ```
 
 Upload the entire current directory to `merlin.fit.vutbr.cz` to specific destination path.

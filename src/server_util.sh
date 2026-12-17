@@ -24,17 +24,17 @@ show_help() {
   printf -- "----- UPLOAD TO SERVER UTILITY -----\n"
   printf "> User Guide\n\n"
   printf "Options:\n"
-  printf "  -h, --help                       Show this help message.\n"
-  printf "  --put, --up, --upload            Switch to upload mode (default).\n"
-  printf "  --get, --dl, --download          Switch to download mode.\n"
-  printf "  -f, --file <file>...             Target specific file(s) fot the transfer.\n"
-  printf "  -r, --dir, --directory [dir]...  Target the entire current directory/directories.\n"
-  printf "                                     (default: Current directory).\n"
-  printf "  -s, --server <server>            Specify target server (default: %s).\n" "$DEFAULT_SERVER"
-  printf "                                     Use '-s eva', '-s merlin' or '-s fitkit' for FIT BUT servers.\n"
-  printf "  --dst, --destination <path>      Specify the destination folder.\n"
-  printf "                                     (default upload: '~/Documents/YYYYMMDD_hhmm)'.\n"
-  printf "                                     (default download: Current folder).\n\n"
+  printf "  -h, --help                         Show this help message.\n"
+  printf "  --put, --up, --upload              Switch to upload mode (default).\n"
+  printf "  --get, --dl, --download            Switch to download mode.\n"
+  printf "  <file>... or -f, --file <file>...  Target specific file(s) fot the transfer.\n"
+  printf "  -r, --dir, --directory [dir]...    Target the entire current directory/directories.\n"
+  printf "                                       (default: Current directory).\n"
+  printf "  -s, --server <server>              Specify target server (default: %s).\n" "$DEFAULT_SERVER"
+  printf "                                       Use '-s eva', '-s merlin' or '-s fitkit' for FIT BUT servers.\n"
+  printf "  --dst, --destination <path>        Specify the destination folder.\n"
+  printf "                                       (default upload: '~/Documents/YYYYMMDD_hhmm)'.\n"
+  printf "                                       (default download: Current folder).\n\n"
   printf "Examples:\n"
   printf "  %s -f main.c Makefile\n" "$0"
   printf "  %s -r -s merlin --dst ~/Documents/dir\n" "$0"
@@ -79,18 +79,6 @@ parse_arguments() {
       fi
       shift 2
       ;;
-    -f | --file)
-      opt_name="$1"
-      shift
-      if [[ -z "$1" || "$1" == -* ]]; then
-        printf "Error: Option %s requires a file name.\n" "$opt_name" >&2
-        exit 1
-      fi
-      while [[ -n "$1" && "$1" != -* ]]; do
-        SRC_FILES+=("$1")
-        shift
-      done
-      ;;
     -r | --dir | --directory)
       UPLOAD_DIR=true
       shift
@@ -107,9 +95,23 @@ parse_arguments() {
       DST_PATH="$2"
       shift 2
       ;;
+    -f | --file)
+      opt_name="$1"
+      shift
+      if [[ -z "$1" || "$1" == -* ]]; then
+        printf "Error: Option %s requires a file name.\n" "$opt_name" >&2
+        exit 1
+      fi
+      ;&
     *)
-      printf "Error: Unknown parameter %s. Use -h to show help message.\n" "$1" >&2
-      exit 1
+      if [[ "$1" == -* ]]; then
+        printf "Error: Unknown option %s. Use -h to show help message.\n" "$1" >&2
+        exit 1
+      fi
+      while [[ -n "$1" && "$1" != -* ]]; do
+        SRC_FILES+=("$1")
+        shift
+      done
       ;;
     esac
   done
